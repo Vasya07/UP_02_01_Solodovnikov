@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace UP_02_01_Bicycles.Pages
 {
@@ -11,14 +12,35 @@ namespace UP_02_01_Bicycles.Pages
         private string _currentUser;
         private int _roleId;
         private UP_02_01_Demo_BikesEntities _db = new UP_02_01_Demo_BikesEntities();
+        private List<ProductViewModel> _allProducts = new List<ProductViewModel>();
 
         public CatalogPage(string username, int roleId)
         {
             InitializeComponent();
-            _currentUser = username;
+
+            // Защита от null (если ФИО не пришло)
+            _currentUser = string.IsNullOrEmpty(username) ? "Пользователь" : username;
             _roleId = roleId;
-            UserNameTextBlock.Text = _currentUser;
+
+            if (UserNameTextBlock != null) UserNameTextBlock.Text = _currentUser;
+            // Работа наличия/отсутсвия сортировки по ролям
+            if (ControlPanel != null)
+            {
+                if (_roleId == 1 || _roleId == 2) // Админ или Менеджер
+                {
+                    ControlPanel.Visibility = Visibility.Visible;
+                }
+                else // Гость и Авторизованный клиент
+                {
+                    ControlPanel.Visibility = Visibility.Collapsed;
+                }
+            }
+            if (AddProductButton != null) AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
+
             LoadData();
+
+            if (SearchTextBox != null && DiscountFilterComboBox != null && SortComboBox != null) ApplyFilters();
+            else ProductsListBox.ItemsSource = _allProducts;
         }
 
         private void LoadData()
@@ -30,32 +52,104 @@ namespace UP_02_01_Bicycles.Pages
                     .Include("Manufacture")
                     .Include("Supplier")
                     .ToList();
-                List<ProductViewModel> viewModels = new List<ProductViewModel>();
+
+                _allProducts.Clear();
 
                 foreach (var p in products)
                 {
-                    viewModels.Add(new ProductViewModel
+                    _allProducts.Add(new ProductViewModel
                     {
-                        ProductName = p.product_name,
-                        CategoryName = p.Category.category_name,
-                        Description = p.product_descr,
-                        ManufactureName = p.Manufacture.manufacture_name,
-                        SupplierName = p.Supplier.supplier_name,
+                        ProductId = p.product_id,
+                        ProductName = p.product_name ?? "Без названия",
+                        CategoryName = p.Category?.category_name ?? "Без категории",
+                        Description = p.product_descr ?? "",
+                        ManufactureName = p.Manufacture?.manufacture_name ?? "Неизвестно",
+                        SupplierName = p.Supplier?.supplier_name ?? "Неизвестно",
                         Price = p.price,
-                        UnitName = p.unit_name,
+                        UnitName = p.unit_name ?? "шт.",
                         Quantity = p.quantity,
                         Discount = p.current_discount,
-                        ImagePath = string.IsNullOrEmpty(p.photo)
-                            ? "/images/picture.png"
-                            : "/images/" + p.photo
+                        ImagePath = GetImagePath(p.photo)
                     });
                 }
-
-                ProductsListBox.ItemsSource = viewModels;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка загрузки данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private string GetImagePath(string photoName)
+        {
+            if (string.IsNullOrEmpty(photoName))
+                return "pack://application:,,,/images/picture.png";
+
+            // Ищем картинку на диске
+            string fullPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", photoName);
+            if (System.IO.File.Exists(fullPath))
+            {
+                return fullPath;
+            }
+
+            // Если на диске нет, пытаемся найти как ресурс (вшитую в exe)
+            try
+            {
+                var uri = new Uri($"pack://application:,,,/images/{photoName}");
+                var stream = System.Windows.Application.GetResourceStream(uri);
+                if (stream != null) return uri.ToString();
+            }
+            catch
+            {
+            }
+
+            // Если ничего не нашли, используем фотографию-заглушку
+            return "pack://application:,,,/images/picture.png";
+        }
+
+        private void ApplyFilters()
+        {
+            if (_allProducts == null) return;
+            var filtered = _allProducts.AsEnumerable();
+            string searchText = SearchTextBox?.Text;
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                string search = searchText.ToLower();
+                filtered = filtered.Where(p =>
+                    (p.ProductName != null && p.ProductName.ToLower().Contains(search)) ||
+                    (p.CategoryName != null && p.CategoryName.ToLower().Contains(search)) ||
+                    (p.Description != null && p.Description.ToLower().Contains(search)) ||
+                    (p.ManufactureName != null && p.ManufactureName.ToLower().Contains(search)));
+            }
+
+            if (DiscountFilterComboBox?.SelectedIndex == 1)
+                filtered = filtered.Where(p => p.Discount >= 0 && p.Discount <= 11);
+            else if (DiscountFilterComboBox?.SelectedIndex == 2)
+                filtered = filtered.Where(p => p.Discount >= 12 && p.Discount <= 18);
+            else if (DiscountFilterComboBox?.SelectedIndex == 3)
+                filtered = filtered.Where(p => p.Discount >= 19);
+
+            switch (SortComboBox?.SelectedIndex)
+            {
+                case 1: filtered = filtered.OrderBy(p => p.Price); break;
+                case 2: filtered = filtered.OrderByDescending(p => p.Price); break;
+                case 3: filtered = filtered.OrderBy(p => p.Quantity); break;
+                case 4: filtered = filtered.OrderByDescending(p => p.Quantity); break;
+                case 5: filtered = filtered.OrderBy(p => p.Discount); break;
+                case 6: filtered = filtered.OrderByDescending(p => p.Discount); break;
+            }
+            if (ProductsListBox != null) ProductsListBox.ItemsSource = filtered.ToList();
+        }
+
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
+        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            ProductEditWindow editWindow = new ProductEditWindow(0);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                ApplyFilters();
             }
         }
 
@@ -64,9 +158,25 @@ namespace UP_02_01_Bicycles.Pages
             if (MessageBox.Show("Вы уверены, что хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 NavigationService?.Navigate(new AuthPage());
         }
+
+        private void Product_DoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (_roleId != 1) return;
+            var selectedVm = (ProductViewModel)ProductsListBox.SelectedItem;
+            if (selectedVm == null) return;
+
+            ProductEditWindow editWindow = new ProductEditWindow(selectedVm.ProductId);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                ApplyFilters();
+            }
+        }
     }
+
     public class ProductViewModel
     {
+        public int ProductId { get; set; }
         public string ImagePath { get; set; }
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
