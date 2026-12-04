@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="378e6ebe88ac4554be52466f77a4ec86" Name="Diagram1">
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Category" Width="1.5" PointX="5.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Manufacture" Width="1.5" PointX="5.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.OrderItems" Width="1.5" PointX="7.5" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Orders" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.OrderStatus" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.PickupPoint" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Products" Width="1.5" PointX="8" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Supplier" Width="1.5" PointX="5.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.UserRole" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BikesModel.Users" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Products_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Products_Manufacture" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Orders_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Orders_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Products_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BikesModel.FK_Users_UserRole" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
