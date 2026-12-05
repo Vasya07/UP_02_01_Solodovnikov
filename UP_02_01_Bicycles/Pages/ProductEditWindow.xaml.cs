@@ -82,7 +82,7 @@ namespace UP_02_01_Bicycles
             if (openFileDialog.ShowDialog() == true)
             {
                 BitmapImage bitmap = new BitmapImage(new Uri(openFileDialog.FileName));
-                if (bitmap.PixelWidth > 600 || bitmap.PixelHeight > 400)
+                if (bitmap.PixelWidth > 300 || bitmap.PixelHeight > 200)
                 {
                     MessageBox.Show("Размер фото слишком большой. Рекомендуемый размер 300x200.", "Предупреждение",
                         MessageBoxButton.OK, MessageBoxImage.Warning);

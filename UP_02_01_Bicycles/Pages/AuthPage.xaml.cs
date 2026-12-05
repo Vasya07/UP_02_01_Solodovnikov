@@ -55,10 +55,6 @@ namespace UP_02_01_Bicycles.Pages
                 MessageBox.Show($"Произошла непредвиденная ошибка входа в систему ({ex.Message})", "Критическая ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void To_Register_Button_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService?.Navigate(new RegPage());
-        }
         private void Guest_Enter_Button_Click(object sender, RoutedEventArgs e)
         {
             NavigationService?.Navigate(new Pages.CatalogPage("Гость", 0)); // Роль гостя - "0", так как для его входа используется отдельная кнопка

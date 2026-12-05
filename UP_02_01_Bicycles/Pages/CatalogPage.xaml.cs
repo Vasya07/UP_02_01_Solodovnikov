@@ -119,7 +119,10 @@ namespace UP_02_01_Bicycles.Pages
                     (p.ProductName != null && p.ProductName.ToLower().Contains(search)) ||
                     (p.CategoryName != null && p.CategoryName.ToLower().Contains(search)) ||
                     (p.Description != null && p.Description.ToLower().Contains(search)) ||
-                    (p.ManufactureName != null && p.ManufactureName.ToLower().Contains(search)));
+                    (p.ManufactureName != null && p.ManufactureName.ToLower().Contains(search)) ||
+                    (p.SupplierName != null && p.SupplierName.ToLower().Contains(search)) ||
+                    (p.UnitName != null && p.UnitName.ToLower().Contains(search)));
+
             }
 
             if (DiscountFilterComboBox?.SelectedIndex == 1)
