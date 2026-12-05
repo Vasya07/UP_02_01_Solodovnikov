@@ -5,6 +5,8 @@
     <Grid>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0">
             <TextBlock x:Name="UserNameTextBlock" FontWeight="Bold" Margin="0,0,15,0" VerticalAlignment="Center"/>
+            <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" Background="LightBlue" Padding="10,2" Margin="0,0,10,0" 
+                    Visibility="Collapsed"/>
             <Button Content="Выход" Click="Logout_Click" Background="LightCoral" Padding="10,2"/>
         </StackPanel>
 
@@ -68,7 +70,8 @@
                                 <TextBlock Text="{Binding Quantity, StringFormat='Количество на складе: {0}'}" Margin="0,2,0,0"/>
                             </StackPanel>
 
-                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="5" Padding="10">
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="5" Padding="10" 
+        Background="{Binding DiscountBackground}">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="Действующая скидка" HorizontalAlignment="Center" TextWrapping="Wrap"/>
                                     <TextBlock Text="{Binding Discount, StringFormat='{}{0}%'}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>

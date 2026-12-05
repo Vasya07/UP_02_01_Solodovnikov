@@ -100,7 +100,7 @@ namespace UP_02_01_Bicycles
                 if (string.IsNullOrWhiteSpace(NameBox.Text) || CategoryCombo.SelectedItem == null ||
                     ManufactureCombo.SelectedItem == null || SupplierCombo.SelectedItem == null)
                 {
-                    MessageBox.Show("Пожалуйста заполните обязательные поля", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Пожалуйста заполните все обязательные поля", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -112,7 +112,7 @@ namespace UP_02_01_Bicycles
 
                 if (!int.TryParse(QuantityBox.Text, out int quantity) || quantity < 0)
                 {
-                    MessageBox.Show("Некорректное количество. Пожалуйста введите положительное число", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Некорректное количество. Пожалуйста введите целое положительное число", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -135,7 +135,7 @@ namespace UP_02_01_Bicycles
 
                 _currentProduct.product_name = NameBox.Text;
                 _currentProduct.product_descr = DescBox.Text;
-                _currentProduct.price = (int)price;
+                _currentProduct.price = price;
                 _currentProduct.unit_name = UnitBox.Text;
                 _currentProduct.quantity = quantity;
                 _currentProduct.current_discount = int.Parse(string.IsNullOrEmpty(DiscountBox.Text) ? "0" : DiscountBox.Text);
@@ -147,7 +147,7 @@ namespace UP_02_01_Bicycles
                 if (_currentProduct.product_id == 0) _db.Products.Add(_currentProduct);
 
                 _db.SaveChanges();
-                MessageBox.Show("Товар успешно сохранён!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Товар успешно сохранен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 DialogResult = true;
             }
             catch (Exception ex)

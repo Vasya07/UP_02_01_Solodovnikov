@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace UP_02_01_Bicycles.Pages
 {
@@ -35,6 +36,7 @@ namespace UP_02_01_Bicycles.Pages
                     ControlPanel.Visibility = Visibility.Collapsed;
                 }
             }
+            if (OrdersButton != null) OrdersButton.Visibility = (_roleId == 1 || _roleId == 2) ? Visibility.Visible : Visibility.Collapsed;
             if (AddProductButton != null) AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
 
             LoadData();
@@ -172,6 +174,10 @@ namespace UP_02_01_Bicycles.Pages
                 ApplyFilters();
             }
         }
+        private void OrdersButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new OrdersPage(_currentUser, _roleId));
+        }
     }
 
     public class ProductViewModel
@@ -183,9 +189,17 @@ namespace UP_02_01_Bicycles.Pages
         public string Description { get; set; }
         public string ManufactureName { get; set; }
         public string SupplierName { get; set; }
-        public int? Price { get; set; }
+        public decimal? Price { get; set; }
         public string UnitName { get; set; }
         public int? Quantity { get; set; }
         public int? Discount { get; set; }
+        public Brush DiscountBackground
+        {
+            get
+            {
+                if (Discount > 15) return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
+                return new SolidColorBrush(Colors.White);
+            }
+        }
     }
 }

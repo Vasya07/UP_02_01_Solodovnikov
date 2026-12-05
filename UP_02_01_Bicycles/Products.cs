@@ -18,7 +18,7 @@ namespace UP_02_01_Bicycles
         public string article { get; set; }
         public string product_name { get; set; }
         public string unit_name { get; set; }
-        public Nullable<int> price { get; set; }
+        public Nullable<decimal> price { get; set; }
         public Nullable<int> current_discount { get; set; }
         public Nullable<int> quantity { get; set; }
         public string product_descr { get; set; }

@@ -33,6 +33,7 @@ namespace UP_02_01_Bicycles
         public virtual DbSet<PickupPoint> PickupPoint { get; set; }
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<UserRole> UserRole { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
