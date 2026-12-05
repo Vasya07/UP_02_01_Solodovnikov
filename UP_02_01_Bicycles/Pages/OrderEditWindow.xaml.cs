@@ -42,6 +42,7 @@ namespace UP_02_01_Bicycles
                 if (_currentOrder == null) { Close(); return; }
 
                 Title = "Редактирование заказа";
+                IdPanel.Visibility = Visibility.Visible;
                 IdBox.Text = _currentOrder.order_id.ToString();
                 StatusCombo.SelectedValue = _currentOrder.order_status_id;
                 PickupCombo.SelectedValue = _currentOrder.pickup_point_id;
@@ -61,7 +62,7 @@ namespace UP_02_01_Bicycles
             {
                 _currentOrder = new Orders();
                 Title = "Добавление заказа";
-                IdBox.Text = "Автоматически";
+                IdPanel.Visibility = Visibility.Collapsed;
                 OrderDatePicker.SelectedDate = DateTime.Now;
                 DeliveryDatePicker.SelectedDate = DateTime.Now.AddDays(3);
             }

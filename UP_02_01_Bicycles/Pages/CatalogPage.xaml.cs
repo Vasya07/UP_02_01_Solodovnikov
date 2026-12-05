@@ -50,12 +50,13 @@ namespace UP_02_01_Bicycles.Pages
             try
             {
                 var products = _db.Products
+                    .AsNoTracking()
                     .Include("Category")
                     .Include("Manufacture")
                     .Include("Supplier")
                     .ToList();
 
-                _allProducts.Clear();
+                _allProducts.Clear();   
 
                 foreach (var p in products)
                 {

@@ -30,6 +30,7 @@ namespace UP_02_01_Bicycles.Pages
             try
             {
                 var orders = _db.Orders
+                    .AsNoTracking()
                     .Include("OrderStatus")
                     .Include("PickupPoint")
                     .Include("OrderItems")
