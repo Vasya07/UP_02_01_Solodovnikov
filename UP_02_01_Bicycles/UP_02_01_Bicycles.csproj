@@ -187,12 +187,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="docs\ER_Диаграмма.pdf" />
-    <None Include="docs\Блок-схема алгоритма Велосипеды Солодовников.drawio" />
     <EntityDeploy Include="Model1.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\ER Диаграмма Солодовников.pdf" />
+    <None Include="docs\Тестовые сценарии Солодовников.docx" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
@@ -208,6 +208,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="db\schema.sql" />
+    <Resource Include="docs\Блок-схема алгоритма Велосипеды Солодовников.jpg" />
+    <Resource Include="docs\Диаграмма прецедентов Солодовников.png" />
     <Content Include="images\1.JPG">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
