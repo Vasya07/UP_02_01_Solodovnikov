@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="459569bc4b9c43e0bc51208960d66b90" Name="Diagram1">
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Manufactures" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.OrderItem" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Orders" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.PickupPoint" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Providers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.UserRole" Width="1.5" PointX="1.5" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_ToysModel.Users" Width="1.5" PointX="0.75" PointY="14.5" IsExpanded="true" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Products_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Products_Manufactures" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_OrderItem_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_OrderItem_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Orders_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Orders_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Products_Providers" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_ToysModel.FK_Users_UserRole" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
