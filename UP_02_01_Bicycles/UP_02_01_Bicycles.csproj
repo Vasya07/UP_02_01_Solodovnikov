@@ -191,6 +191,7 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="db\UP_02_01_Demo_Bikes.bak" />
     <None Include="docs\ER Диаграмма Солодовников.pdf" />
     <None Include="docs\Тестовые сценарии Солодовников.docx" />
     <None Include="Model1.edmx.diagram">
