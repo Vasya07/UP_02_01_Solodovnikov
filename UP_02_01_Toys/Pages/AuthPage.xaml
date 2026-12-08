@@ -16,8 +16,8 @@
             <TextBox x:Name="LoginBox" Height="25" Margin="0,0,0,10"/>
             <TextBlock Text="Пароль" Margin="0,5,0,5"/>
             <PasswordBox x:Name="PasswordBox" Height="25" Margin="0,0,0,20"/>
-            <Button Content="Войти" Height="30" Background="#DEB887" Foreground="White" Click="Enter_Button_Click" Margin="0,0,0,10"/>
-            <Button Content="Продолжить в роли гостя" Height="30" Background="#F5DEB3" Foreground="White" Click="Guest_Enter_Button_Click"/>
+            <Button Content="Войти" Height="30" Background="#DEB887" Foreground="Black" Click="Enter_Button_Click" Margin="0,0,0,10"/>
+            <Button Content="Продолжить в роли гостя" Height="30" Background="#F5DEB3" Foreground="Black" Click="Guest_Enter_Button_Click"/>
         </StackPanel>
     </Grid>
 </Page>

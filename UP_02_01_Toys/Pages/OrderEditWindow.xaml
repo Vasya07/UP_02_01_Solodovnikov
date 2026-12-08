@@ -23,7 +23,7 @@
         
         <StackPanel x:Name="UserFIO" Grid.Row="1" Orientation="Horizontal" Margin="0,5">
             <TextBlock Text="ФИО клиента:" Width="120" VerticalAlignment="Center"/>
-            <TextBox x:Name="UserFIOText" Width="200" IsReadOnly="True" Background="LightGray"/>
+            <ComboBox x:Name="ClientCombo" Width="250" DisplayMemberPath="user_fio" SelectedValuePath="user_id"/>
         </StackPanel>
         
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
@@ -62,9 +62,9 @@
         </StackPanel>
 
         <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
-            <Button Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click" Background="LightGreen"/>
-            <Button Content="Отмена" Width="100" Height="30" Margin="0,0,10,0" Click="Cancel_Click" Background="LightCoral"/>
-            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Height="30" Click="Delete_Click" Background="LightCoral" Visibility="Collapsed"/>
+            <Button Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click" Background="#DEB887"/>
+            <Button Content="Отмена" Width="100" Height="30" Margin="0,0,10,0" Click="Cancel_Click" Background="#F5DEB3"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Height="30" Click="Delete_Click" Background="#F5DEB3" Visibility="Collapsed"/>
         </StackPanel>
     </Grid>
 </Window>

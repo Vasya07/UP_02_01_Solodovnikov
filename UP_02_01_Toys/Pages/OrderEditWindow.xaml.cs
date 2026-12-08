@@ -37,6 +37,12 @@ namespace UP_02_01_Toys
             ProductCombo.SelectedValuePath = "product_id";
             ProductCombo.DisplayMemberPath = "DisplayName";
 
+            var clients = _db.Users
+                .Where(u => u.user_role_id == 3)
+                .Select(u => new { u.user_id, u.user_fio })
+                .ToList();
+            ClientCombo.ItemsSource = clients;
+
             if (orderId > 0) // Если заказ есть (ID заказа по любому будет больше 0)
             {
                 _currentOrder = _db.Orders.FirstOrDefault(o => o.order_id == orderId);
@@ -50,8 +56,7 @@ namespace UP_02_01_Toys
                 OrderDatePicker.SelectedDate = _currentOrder.order_date;
                 DeliveryDatePicker.SelectedDate = _currentOrder.delivery_date;
 
-                var client = _db.Users.FirstOrDefault(u => u.user_id == _currentOrder.user_id);
-                UserFIOText.Text = client != null ? client.user_fio : "Не указан";
+                ClientCombo.SelectedValue = _currentOrder.user_id;
                 RecieveCode.Text = _currentOrder.receive_code.HasValue
                     ? _currentOrder.receive_code.Value.ToString()
                     : "";
@@ -77,11 +82,7 @@ namespace UP_02_01_Toys
                 if (client != null)
                 {
                     _currentOrder.user_id = client.user_id;
-                    UserFIOText.Text = client.user_fio;
-                }
-                else
-                {
-                    UserFIOText.Text = "Клиент не найден";
+                    ClientCombo.SelectedValue = client.user_id;
                 }
 
                 int nextCode = (_db.Orders.Max(o => o.receive_code) ?? 0) + 1;
@@ -121,6 +122,11 @@ namespace UP_02_01_Toys
                 _currentOrder.pickup_point_id = (int)PickupCombo.SelectedValue;
                 _currentOrder.order_date = OrderDatePicker.SelectedDate;
                 _currentOrder.delivery_date = DeliveryDatePicker.SelectedDate;
+
+                if (ClientCombo.SelectedValue != null)
+                {
+                    _currentOrder.user_id = (int)ClientCombo.SelectedValue;
+                }
 
                 if (_currentOrder.user_id == null)
                 {
