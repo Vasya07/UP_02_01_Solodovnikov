@@ -1,0 +1,70 @@
+﻿<Window x:Class="UP_02_01_Toys.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ" Height="550" Width="450" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="IdPanel" Grid.Row="0" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="ID заказа:" Width="120" VerticalAlignment="Center"/>
+            <TextBox x:Name="IdBox" Width="100" IsReadOnly="True" Background="LightGray"/>
+        </StackPanel>
+        
+        <StackPanel x:Name="UserFIO" Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="ФИО клиента:" Width="120" VerticalAlignment="Center"/>
+            <TextBox x:Name="UserFIOText" Width="200" IsReadOnly="True" Background="LightGray"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Товар:" Width="120" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ProductCombo" Width="250" DisplayMemberPath="DisplayName"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Код получения:" Width="120" VerticalAlignment="Center"/>
+            <TextBox x:Name="RecieveCode" Width="100" IsReadOnly="True" Background="LightGray"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Количество:" Width="120" VerticalAlignment="Center"/>
+            <TextBox x:Name="QuantityBox" Width="100" PreviewTextInput="NumberValidation"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Статус заказа:" Width="120" VerticalAlignment="Center"/>
+            <ComboBox x:Name="StatusCombo" Width="250" DisplayMemberPath="order_status_name"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Пункт выдачи:" Width="120" VerticalAlignment="Center"/>
+            <ComboBox x:Name="PickupCombo" Width="250" DisplayMemberPath="AddressText"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Дата заказа:" Width="120" VerticalAlignment="Center"/>
+            <DatePicker x:Name="OrderDatePicker" Width="150"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Дата доставки:" Width="120" VerticalAlignment="Center"/>
+            <DatePicker x:Name="DeliveryDatePicker" Width="150"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="9" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+            <Button Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click" Background="LightGreen"/>
+            <Button Content="Отмена" Width="100" Height="30" Margin="0,0,10,0" Click="Cancel_Click" Background="LightCoral"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Height="30" Click="Delete_Click" Background="LightCoral" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</Window>

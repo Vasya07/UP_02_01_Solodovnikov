@@ -41,8 +41,25 @@ namespace UP_02_01_Toys.Pages
 
             LoadData();
 
-            if (SearchTextBox != null && DiscountFilterComboBox != null && SortComboBox != null) ApplyFilters();
+            // Фильтр по поставщикам: первый пункт сбрасывает фильтр
+            var providerNames = _db.Providers
+                .Select(p => p.provider_name)
+                .OrderBy(n => n)
+                .ToList();
+            SupplierFilterComboBox.Items.Add("Все поставщики");
+            foreach (string providerName in providerNames)
+            {
+                SupplierFilterComboBox.Items.Add(providerName);
+            }
+            SupplierFilterComboBox.SelectedIndex = 0;
+
+            if (SearchTextBox != null && SupplierFilterComboBox != null && SortComboBox != null) ApplyFilters();
             else ProductsListBox.ItemsSource = _allProducts;
+        }
+
+        private void OrdersButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new OrdersPage(_currentUser, _roleId));
         }
 
         private void LoadData()
@@ -63,6 +80,7 @@ namespace UP_02_01_Toys.Pages
                     _allProducts.Add(new ProductViewModel
                     {
                         ProductId = p.product_id,
+                        Article = p.article,
                         ProductName = p.name ?? "Без названия",
                         CategoryName = p.Category?.category_name ?? "Без категории",
                         Description = p.descr ?? "",
@@ -117,6 +135,7 @@ namespace UP_02_01_Toys.Pages
             {
                 string search = searchText.ToLower();
                 filtered = filtered.Where(p =>
+                    (p.Article != null && p.Article.ToLower().Contains(search)) ||
                     (p.ProductName != null && p.ProductName.ToLower().Contains(search)) ||
                     (p.CategoryName != null && p.CategoryName.ToLower().Contains(search)) ||
                     (p.Description != null && p.Description.ToLower().Contains(search)) ||
@@ -126,12 +145,11 @@ namespace UP_02_01_Toys.Pages
 
             }
 
-            if (DiscountFilterComboBox?.SelectedIndex == 1)
-                filtered = filtered.Where(p => p.Discount >= 0 && p.Discount <= 11);
-            else if (DiscountFilterComboBox?.SelectedIndex == 2)
-                filtered = filtered.Where(p => p.Discount >= 12 && p.Discount <= 18);
-            else if (DiscountFilterComboBox?.SelectedIndex == 3)
-                filtered = filtered.Where(p => p.Discount >= 19);
+            if (SupplierFilterComboBox?.SelectedIndex > 0 && SupplierFilterComboBox.SelectedItem != null)
+            {
+                string selectedProvider = SupplierFilterComboBox.SelectedItem.ToString();
+                filtered = filtered.Where(p => p.SupplierName == selectedProvider);
+            }
 
             switch (SortComboBox?.SelectedIndex)
             {
@@ -146,7 +164,7 @@ namespace UP_02_01_Toys.Pages
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
-        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+        private void SupplierFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
         private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
 
         private void Product_DoubleClick(object sender, MouseButtonEventArgs e)
@@ -193,11 +211,30 @@ namespace UP_02_01_Toys.Pages
         public string UnitName { get; set; }
         public int? Quantity { get; set; }
         public int? Discount { get; set; }
-        public Brush DiscountBackground
+        public string Article { get; set; }
+
+        // Признак сниженной цены и её расчёт
+        public bool HasDiscount => Discount.HasValue && Discount.Value > 0;
+        public decimal FinalPrice => Math.Round((Price ?? 0) * (100 - (Discount ?? 0)) / 100m, 2);
+        public string OldPriceText => (Price ?? 0).ToString("0.00");
+        public string FinalPriceText => FinalPrice.ToString("0.00");
+
+        public Brush RowBackground
         {
             get
             {
-                if (Discount > 17) return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                // Товара нет на складе — голубой фон
+                if (Quantity.HasValue && Quantity.Value == 0)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ADD8E6"));
+                }
+
+                // Скидка больше 17% — фон #FFDEAD
+                if (Discount.HasValue && Discount.Value > 17)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                }
+
                 return new SolidColorBrush(Colors.White);
             }
         }

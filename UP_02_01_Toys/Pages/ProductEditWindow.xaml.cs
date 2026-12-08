@@ -3,9 +3,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media.Imaging;
-using UP_02_01_Toys;
 
 namespace UP_02_01_Toys
 {
