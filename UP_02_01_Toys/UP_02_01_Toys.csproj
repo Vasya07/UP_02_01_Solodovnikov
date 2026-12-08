@@ -184,6 +184,7 @@
     <None Include="db\UP_02_01_Demo_Toys.bak" />
     <None Include="docs\ER Диаграмма Солодовников.pdf" />
     <None Include="docs\Блок-схема алгоритма Игрушки Солодовников.pdf" />
+    <None Include="docs\Тестовые сценарии Солодовников.docx" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
