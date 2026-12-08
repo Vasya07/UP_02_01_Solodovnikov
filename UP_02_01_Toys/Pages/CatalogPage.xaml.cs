@@ -78,7 +78,7 @@ namespace UP_02_01_Toys.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка загрузки данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка загрузки данных: {ex.GetBaseException().Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private string GetImagePath(string photoName)
@@ -148,6 +148,30 @@ namespace UP_02_01_Toys.Pages
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
         private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
         private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+
+        private void Product_DoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (_roleId != 1) return;
+            var selectedVm = (ProductViewModel)ProductsListBox.SelectedItem;
+            if (selectedVm == null) return;
+
+            ProductEditWindow editWindow = new ProductEditWindow(selectedVm.ProductId);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                ApplyFilters();
+            }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            ProductEditWindow editWindow = new ProductEditWindow(0);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                ApplyFilters();
+            }
+        }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {

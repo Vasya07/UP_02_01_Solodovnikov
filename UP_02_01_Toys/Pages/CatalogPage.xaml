@@ -32,12 +32,13 @@
                 <ComboBoxItem Content="Скидка (по убыванию)"/>
             </ComboBox>
 
-            <Button x:Name="AddProductButton" Content="Добавить товар" Height="25" Background="LightGreen" Visibility="Collapsed"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Height="25" Background="LightGreen" Click="AddProductButton_Click" Visibility="Collapsed"/>
         </StackPanel>
 
         <ListBox x:Name="ProductsListBox" Margin="10,80,10,10" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
+                    <EventSetter Event="MouseDoubleClick" Handler="Product_DoubleClick"/>
                     <Setter Property="BorderBrush" Value="Black"/>
                     <Setter Property="Background" Value="{Binding DiscountBackground}"/>
                 </Style>
