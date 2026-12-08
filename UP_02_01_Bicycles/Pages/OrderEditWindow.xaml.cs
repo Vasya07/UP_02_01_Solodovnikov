@@ -144,6 +144,14 @@ namespace UP_02_01_Bicycles
             {
                 try
                 {
+                    var items = _db.OrderItems
+                        .Where(oi => oi.order_id == _currentOrder.order_id)
+                        .ToList();
+                    if (items.Count > 0)
+                    {
+                        _db.OrderItems.RemoveRange(items);
+                    }
+
                     _db.Orders.Remove(_currentOrder);
                     _db.SaveChanges();
                     MessageBox.Show("Заказ удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);

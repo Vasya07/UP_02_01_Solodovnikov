@@ -63,6 +63,7 @@ namespace UP_02_01_Bicycles.Pages
                     _allProducts.Add(new ProductViewModel
                     {
                         ProductId = p.product_id,
+                        Article = p.article,
                         ProductName = p.product_name ?? "Без названия",
                         CategoryName = p.Category?.category_name ?? "Без категории",
                         Description = p.product_descr ?? "",
@@ -117,6 +118,7 @@ namespace UP_02_01_Bicycles.Pages
             {
                 string search = searchText.ToLower();
                 filtered = filtered.Where(p =>
+                    (p.Article != null && p.Article.ToLower().Contains(search)) ||
                     (p.ProductName != null && p.ProductName.ToLower().Contains(search)) ||
                     (p.CategoryName != null && p.CategoryName.ToLower().Contains(search)) ||
                     (p.Description != null && p.Description.ToLower().Contains(search)) ||
@@ -197,12 +199,45 @@ namespace UP_02_01_Bicycles.Pages
         public string UnitName { get; set; }
         public int? Quantity { get; set; }
         public int? Discount { get; set; }
-        public Brush DiscountBackground
+        public string Article { get; set; }
+
+        // Признак сниженной цены и её расчёт
+        public bool HasDiscount => Discount.HasValue && Discount.Value > 0;
+        public decimal FinalPrice => Math.Round((Price ?? 0) * (100 - (Discount ?? 0)) / 100m, 2);
+        public string OldPriceText => (Price ?? 0).ToString("0.00");
+        public string FinalPriceText => FinalPrice.ToString("0.00");
+
+        public Brush RowBackground
         {
             get
             {
-                if (Discount > 15) return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
+                // Товара нет на складе — серый фон
+                if (Quantity.HasValue && Quantity.Value == 0)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D3D3D3"));
+                }
+
+                // Скидка больше 15% — фон #483D8B
+                if (Discount.HasValue && Discount.Value > 15)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
+                }
+
                 return new SolidColorBrush(Colors.White);
+            }
+        }
+
+        public Brush RowForeground
+        {
+            get
+            {
+                // На тёмно-фиолетовом фоне текст должен быть светлым
+                if (Discount.HasValue && Discount.Value > 15 && !(Quantity.HasValue && Quantity.Value == 0))
+                {
+                    return new SolidColorBrush(Colors.White);
+                }
+
+                return new SolidColorBrush(Colors.Black);
             }
         }
     }

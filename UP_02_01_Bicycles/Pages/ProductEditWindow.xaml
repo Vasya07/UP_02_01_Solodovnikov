@@ -68,9 +68,9 @@
         </StackPanel>
 
         <StackPanel Grid.Row="11" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15">
-            <Button Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click" Background="LightGreen"/>
-            <Button Content="Отмена" Width="100" Height="30" Margin="0,0,10,0" Click="Cancel_Click" Background="LightCoral"/>
-            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Height="30" Click="Delete_Click" Background="LightCoral"/>
+            <Button Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="Save_Click" Background="#4B0082" Foreground="White"/>
+            <Button Content="Отмена" Width="100" Height="30" Margin="0,0,10,0" Click="Cancel_Click" Background="#6A5ACD" Foreground="White"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Height="30" Click="Delete_Click" Background="#6A5ACD" Foreground="White"/>
         </StackPanel>
     </Grid>
 </Window>
