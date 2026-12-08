@@ -4,8 +4,6 @@
              xmlns:local="clr-namespace:UP_02_01_Toys"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Шрифт по руководству по стилю: Arial. Стиль для Window задаёт шрифт
-             всему содержимому окон и диалогов через наследование свойства. -->
         <Style TargetType="Window">
             <Setter Property="FontFamily" Value="Arial"/>
             <Setter Property="FontSize" Value="14"/>
