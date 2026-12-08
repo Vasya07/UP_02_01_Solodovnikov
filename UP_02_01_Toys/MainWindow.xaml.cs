@@ -17,9 +17,6 @@ using UP_02_01_Toys.Pages;
 
 namespace UP_02_01_Toys
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()

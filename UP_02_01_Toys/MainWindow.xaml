@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP_02_01_Toys"
         mc:Ignorable="d"
-        Title="ООО МирИгрушек" Height="900" Width="1300">
+        Title="ООО МирИгрушек" Height="900" Width="1300"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" />
     </Grid>
