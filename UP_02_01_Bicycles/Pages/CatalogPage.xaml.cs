@@ -161,12 +161,6 @@ namespace UP_02_01_Bicycles.Pages
             }
         }
 
-        private void Logout_Click(object sender, RoutedEventArgs e)
-        {
-            if (MessageBox.Show("Вы уверены, что хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
-                NavigationService?.Navigate(new AuthPage());
-        }
-
         private void Product_DoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_roleId != 1) return;
@@ -179,6 +173,18 @@ namespace UP_02_01_Bicycles.Pages
                 LoadData();
                 ApplyFilters();
             }
+        }
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            // Для гостя можно сразу выходить из системы (без подтверждения)
+            if (_roleId == 0)
+            {
+                NavigationService?.Navigate(new AuthPage());
+                return;
+            }
+
+            if (MessageBox.Show("Вы уверены, что хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                NavigationService?.Navigate(new AuthPage());
         }
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
         {
