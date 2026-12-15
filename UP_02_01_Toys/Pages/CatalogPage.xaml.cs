@@ -193,6 +193,13 @@ namespace UP_02_01_Toys.Pages
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
+            // Для гостя можно сразу выходить из системы (без подтверждения)
+            if (_roleId == 0)
+            {
+                NavigationService?.Navigate(new AuthPage());
+                return;
+            }
+
             if (MessageBox.Show("Вы уверены, что хотите выйти?", "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 NavigationService?.Navigate(new AuthPage());
         }
@@ -219,7 +226,7 @@ namespace UP_02_01_Toys.Pages
         public string OldPriceText => (Price ?? 0).ToString("0.00");
         public string FinalPriceText => FinalPrice.ToString("0.00");
 
-        public Brush RowBackground
+        public Brush RowBackground // Определяет, какой цвет будет у карточки товара
         {
             get
             {
