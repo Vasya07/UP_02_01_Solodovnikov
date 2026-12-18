@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -24,25 +24,29 @@ namespace UP_02_01_Construction_Materials.Pages
             _roleId = roleId;
 
             if (UserNameTextBlock != null) UserNameTextBlock.Text = _currentUser;
-            // Работа наличия/отсутсвия сортировки по ролям
+            // Поиск, фильтрация и сортировка доступны менеджеру и администратору
             if (ControlPanel != null)
             {
-                if (_roleId == 1 || _roleId == 2) // Админ или Менеджер
-                {
-                    ControlPanel.Visibility = Visibility.Visible;
-                }
-                else // Гость и Авторизованный клиент
-                {
-                    ControlPanel.Visibility = Visibility.Collapsed;
-                }
+                ControlPanel.Visibility = (_roleId == 1 || _roleId == 2)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
             }
-            if (OrdersButton != null) OrdersButton.Visibility = (_roleId == 1 || _roleId == 2) ? Visibility.Visible : Visibility.Collapsed;
-            if (AddProductButton != null) AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
+
+            if (OrdersButton != null)
+            {
+                OrdersButton.Visibility = (_roleId == 1 || _roleId == 2)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+            }
+
+            if (AddProductButton != null)
+            {
+                AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
+            }
 
             LoadData();
-
-            if (SearchTextBox != null && DiscountFilterComboBox != null && SortComboBox != null) ApplyFilters();
-            else ProductsListBox.ItemsSource = _allProducts;
+            BuildManufacturerFilter();
+            ApplyFilters();
         }
 
         private void LoadData()
@@ -63,6 +67,7 @@ namespace UP_02_01_Construction_Materials.Pages
                     _allProducts.Add(new ProductViewModel
                     {
                         ProductId = p.product_id,
+                        Article = p.article,
                         ProductName = p.product_name ?? "Без названия",
                         CategoryName = p.Category?.category_name ?? "Без категории",
                         Description = p.product_descr ?? "",
@@ -81,22 +86,52 @@ namespace UP_02_01_Construction_Materials.Pages
                 MessageBox.Show($"Ошибка загрузки данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void BuildManufacturerFilter()
+        {
+            string selected = ManufacturerFilterComboBox.SelectedItem as string;
+
+            ManufacturerFilterComboBox.Items.Clear();
+            ManufacturerFilterComboBox.Items.Add("Все производители");
+
+            var manufacturers = _allProducts
+                .Select(p => p.ManufactureName)
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Distinct()
+                .OrderBy(n => n)
+                .ToList();
+
+            foreach (var manufacturer in manufacturers)
+            {
+                ManufacturerFilterComboBox.Items.Add(manufacturer);
+            }
+
+            if (!string.IsNullOrWhiteSpace(selected) && ManufacturerFilterComboBox.Items.Contains(selected))
+            {
+                ManufacturerFilterComboBox.SelectedItem = selected;
+            }
+            else
+            {
+                ManufacturerFilterComboBox.SelectedIndex = 0;
+            }
+        }
+
         private string GetImagePath(string photoName)
         {
             if (string.IsNullOrEmpty(photoName))
-                return "pack://application:,,,/images/picture.png";
+                return "pack://application:,,,/Images/picture.png";
 
-            // Ищем картинку на диске
-            string fullPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", photoName);
+            // Новые изображения сохраняются в папку Images рядом с приложением
+            string fullPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", photoName);
             if (System.IO.File.Exists(fullPath))
             {
                 return fullPath;
             }
 
-            // Если на диске нет, пытаемся найти как ресурс (вшитую в exe)
+            // Изображения поставки встроены в приложение как ресурсы
             try
             {
-                var uri = new Uri($"pack://application:,,,/images/{photoName}");
+                var uri = new Uri($"pack://application:,,,/Images/{photoName}");
                 var stream = System.Windows.Application.GetResourceStream(uri);
                 if (stream != null) return uri.ToString();
             }
@@ -104,34 +139,35 @@ namespace UP_02_01_Construction_Materials.Pages
             {
             }
 
-            // Если ничего не нашли, используем фотографию-заглушку
-            return "pack://application:,,,/images/picture.png";
+            return "pack://application:,,,/Images/picture.png";
         }
 
         private void ApplyFilters()
         {
-            if (_allProducts == null) return;
+            if (_allProducts == null || ProductsListBox == null) return;
+
             var filtered = _allProducts.AsEnumerable();
+
             string searchText = SearchTextBox?.Text;
             if (!string.IsNullOrWhiteSpace(searchText))
             {
-                string search = searchText.ToLower();
+                string search = searchText.Trim().ToLower();
                 filtered = filtered.Where(p =>
+                    (p.Article != null && p.Article.ToLower().Contains(search)) ||
                     (p.ProductName != null && p.ProductName.ToLower().Contains(search)) ||
                     (p.CategoryName != null && p.CategoryName.ToLower().Contains(search)) ||
                     (p.Description != null && p.Description.ToLower().Contains(search)) ||
                     (p.ManufactureName != null && p.ManufactureName.ToLower().Contains(search)) ||
                     (p.SupplierName != null && p.SupplierName.ToLower().Contains(search)) ||
                     (p.UnitName != null && p.UnitName.ToLower().Contains(search)));
-
             }
 
-            if (DiscountFilterComboBox?.SelectedIndex == 1)
-                filtered = filtered.Where(p => p.Discount >= 0 && p.Discount <= 11);
-            else if (DiscountFilterComboBox?.SelectedIndex == 2)
-                filtered = filtered.Where(p => p.Discount >= 12 && p.Discount <= 18);
-            else if (DiscountFilterComboBox?.SelectedIndex == 3)
-                filtered = filtered.Where(p => p.Discount >= 19);
+            // Первый элемент — «Все производители» — сбрасывает фильтр
+            if (ManufacturerFilterComboBox != null && ManufacturerFilterComboBox.SelectedIndex > 0)
+            {
+                string manufacturer = ManufacturerFilterComboBox.SelectedItem as string;
+                filtered = filtered.Where(p => p.ManufactureName == manufacturer);
+            }
 
             switch (SortComboBox?.SelectedIndex)
             {
@@ -142,12 +178,47 @@ namespace UP_02_01_Construction_Materials.Pages
                 case 5: filtered = filtered.OrderBy(p => p.Discount); break;
                 case 6: filtered = filtered.OrderByDescending(p => p.Discount); break;
             }
-            if (ProductsListBox != null) ProductsListBox.ItemsSource = filtered.ToList();
+
+            ProductsListBox.ItemsSource = filtered.ToList();
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
-        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+        private void ManufacturerFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
         private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_roleId != 1) return;
+
+            var editWindow = new ProductEditWindow(0);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                BuildManufacturerFilter();
+                ApplyFilters();
+            }
+        }
+
+        private void Product_DoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (_roleId != 1) return;
+
+            var product = ProductsListBox.SelectedItem as ProductViewModel;
+            if (product == null) return;
+
+            var editWindow = new ProductEditWindow(product.ProductId);
+            if (editWindow.ShowDialog() == true)
+            {
+                LoadData();
+                BuildManufacturerFilter();
+                ApplyFilters();
+            }
+        }
+
+        private void OrdersButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new OrdersPage(_currentUser, _roleId));
+        }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
@@ -166,6 +237,7 @@ namespace UP_02_01_Construction_Materials.Pages
     public class ProductViewModel
     {
         public int ProductId { get; set; }
+        public string Article { get; set; }
         public string ImagePath { get; set; }
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
@@ -176,11 +248,35 @@ namespace UP_02_01_Construction_Materials.Pages
         public string UnitName { get; set; }
         public int? Quantity { get; set; }
         public int? Discount { get; set; }
+
+        public bool HasDiscount => Discount.HasValue && Discount.Value > 0;
+
+        public decimal FinalPrice => Math.Round((Price ?? 0) * (100 - (Discount ?? 0)) / 100m, 2);
+
+        public string OldPriceText => (Price ?? 0).ToString("0.00");
+
+        public string FinalPriceText => FinalPrice.ToString("0.00");
+
+        public string DiscountText => (Discount ?? 0) + "%";
+
+        public Visibility OldPriceVisibility => HasDiscount ? Visibility.Visible : Visibility.Collapsed;
+
         public Brush DiscountBackground
         {
             get
             {
-                if (Discount > 17) return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                // Товара нет на складе — голубая строка
+                if (Quantity.HasValue && Quantity.Value == 0)
+                {
+                    return new SolidColorBrush(Colors.LightBlue);
+                }
+
+                // Скидка больше 12% — фон #F4A460
+                if (Discount.HasValue && Discount.Value > 12)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
+                }
+
                 return new SolidColorBrush(Colors.White);
             }
         }

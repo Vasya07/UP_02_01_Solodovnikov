@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,9 +33,9 @@ namespace UP_02_01_Construction_Materials.Pages
                 // ФИО в БД разбито на три части — собираем его для отображения
                 string fio = string.Join(" ", new[]
                 {
-                        user.user_o,
+                        user.user_f,
                         user.user_n,
-                        user.user_f
+                        user.user_o
                 }.Where(s => !string.IsNullOrWhiteSpace(s)));
 
                 MessageBox.Show("Вы успешно вошли в систему!", "Успешная авторизация", MessageBoxButton.OK, MessageBoxImage.Information);
