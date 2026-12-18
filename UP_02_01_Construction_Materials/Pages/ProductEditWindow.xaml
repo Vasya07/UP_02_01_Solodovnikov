@@ -40,7 +40,6 @@
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <Button x:Name="UploadPhotoButton" Content="Загрузить фото" Width="130" Height="28" Background="#B8860B" Foreground="White" Click="UploadPhoto_Click"/>
-                    <TextBlock Text="JPG, PNG или BMP, не больше 300×200 пикселей" TextWrapping="Wrap" Width="180" Margin="0,8,0,0" FontSize="12"/>
                 </StackPanel>
             </StackPanel>
         </Grid>
