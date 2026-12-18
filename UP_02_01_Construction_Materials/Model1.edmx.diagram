@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c63e3561f49a412a81c7eb425be47082" Name="Diagram1">
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Category" Width="1.5" PointX="5.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Manufactures" Width="1.5" PointX="5.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.OrderItems" Width="1.5" PointX="7.5" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Orders" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.OrderStatus" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.PickupPoint" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Products" Width="1.5" PointX="8" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Suppliers" Width="1.5" PointX="5.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.UserRole" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_02_01_Demo_BuildersModel.Users" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Products_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Products_Manufactures" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Orders_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Orders_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_02_01_Demo_BuildersModel.FK_Users_UserRole" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
