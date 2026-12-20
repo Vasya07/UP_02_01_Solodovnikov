@@ -65,7 +65,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка загрузки заказов: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка загрузки заказов: {ex.Message}\nОбратитесь к системному администратору", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

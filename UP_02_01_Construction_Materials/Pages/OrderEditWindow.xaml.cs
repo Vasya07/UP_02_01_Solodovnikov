@@ -20,6 +20,20 @@ namespace UP_02_01_Construction_Materials.Pages
             {
                 StatusCombo.ItemsSource = _db.OrderStatus.OrderBy(s => s.order_status_id).ToList();
 
+                var clientsFIO = _db.Users
+                    .OrderBy(p => p.user_f + p.user_n + p.user_o)
+                    .ToList()
+                    .Select(p => new
+                    {
+                        p.user_id,
+                        p.user_f,
+                        p.user_n,
+                        p.user_o,
+                        DisplayName = string.Join(" ", new[] { p.user_f, p.user_n, p.user_o }
+                            .Where(s => !string.IsNullOrWhiteSpace(s)))
+                    })
+                    .ToList();
+                ClientFIOCombo.ItemsSource = clientsFIO;
                 var pickupPoints = _db.PickupPoint
                     .OrderBy(p => p.pickup_point_id)
                     .ToList()
@@ -50,7 +64,7 @@ namespace UP_02_01_Construction_Materials.Pages
 
                     if (_currentOrder == null)
                     {
-                        MessageBox.Show("Заказ не найден!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Заказ не найден!", "Неудача при поиске заказа", MessageBoxButton.OK, MessageBoxImage.Error);
                         Close();
                         return;
                     }
@@ -60,6 +74,7 @@ namespace UP_02_01_Construction_Materials.Pages
                     DeleteButton.Visibility = Visibility.Visible;
                     IdBox.Text = _currentOrder.order_id.ToString();
 
+                    ClientFIOCombo.SelectedValue = _currentOrder.user_id;
                     StatusCombo.SelectedValue = _currentOrder.order_status_id;
                     PickupCombo.SelectedValue = _currentOrder.pickup_point_id;
                     OrderDatePicker.SelectedDate = ParseDate(_currentOrder.order_date);
@@ -78,6 +93,7 @@ namespace UP_02_01_Construction_Materials.Pages
                     Title = "Добавление заказа";
                     IdPanel.Visibility = Visibility.Collapsed;
                     DeleteButton.Visibility = Visibility.Collapsed;
+                    ClientFIOCombo.SelectedIndex = 0;
                     StatusCombo.SelectedIndex = 0;
                     OrderDatePicker.SelectedDate = DateTime.Today;
                     DeliveryDatePicker.SelectedDate = DateTime.Today.AddDays(3);
@@ -86,7 +102,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка загрузки данных заказа: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка загрузки данных заказа: {ex.Message}\nОбратитесь к системному администратору", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
                 Loaded += (s, e) => Close();
             }
         }
@@ -95,11 +112,11 @@ namespace UP_02_01_Construction_Materials.Pages
         {
             try
             {
-                if (StatusCombo.SelectedItem == null || PickupCombo.SelectedItem == null || ProductCombo.SelectedItem == null)
+                if (ClientFIOCombo.SelectedItem == null || StatusCombo.SelectedItem == null || PickupCombo.SelectedItem == null || ProductCombo.SelectedItem == null)
                 {
                     MessageBox.Show(
-                        "Выберите артикул (товар), статус заказа и адрес пункта выдачи.",
-                        "Заполните обязательные поля",
+                        "Выберите клиента, артикул (товар), статус заказа и адрес пункта выдачи.",
+                        "Заполните все обязательные поля",
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                     return;
@@ -108,39 +125,28 @@ namespace UP_02_01_Construction_Materials.Pages
                 int quantity;
                 if (!int.TryParse(QuantityBox.Text.Trim(), out quantity) || quantity <= 0)
                 {
-                    MessageBox.Show("Количество должно быть целым положительным числом.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Количество должно быть целым положительным числом", "Мы же на работаем в убыток, верно?",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 if (!OrderDatePicker.SelectedDate.HasValue || !DeliveryDatePicker.SelectedDate.HasValue)
                 {
-                    MessageBox.Show("Укажите дату заказа и дату выдачи (доставки).", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Укажите дату заказа и дату выдачи доставки", "Ну и когда нам доставлять заказ?", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 if (DeliveryDatePicker.SelectedDate.Value.Date < OrderDatePicker.SelectedDate.Value.Date)
                 {
-                    MessageBox.Show("Дата доставки не может быть раньше даты заказа!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Дата доставки не может быть раньше даты заказа!", "Ошибка дат", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
+                _currentOrder.user_id = (int)ClientFIOCombo.SelectedValue;
                 _currentOrder.order_status_id = (int)StatusCombo.SelectedValue;
                 _currentOrder.pickup_point_id = (int)PickupCombo.SelectedValue;
                 _currentOrder.order_date = OrderDatePicker.SelectedDate.Value.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
                 _currentOrder.delivery_date = DeliveryDatePicker.SelectedDate.Value.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
-
-                // Для нового заказа назначаем клиента, чтобы не нарушить ссылочную целостность
-                if (_currentOrder.user_id == 0)
-                {
-                    var client = _db.Users.FirstOrDefault(u => u.user_role_id == 3) ?? _db.Users.FirstOrDefault();
-                    if (client == null)
-                    {
-                        MessageBox.Show("В базе данных нет пользователей, заказ нельзя сохранить.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
-                    }
-
-                    _currentOrder.user_id = client.user_id;
-                }
 
                 if (_currentOrder.order_id == 0)
                 {
@@ -177,7 +183,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка сохранения заказа: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка сохранения заказа: {ex.Message}\nОбратитесь к системному администратору", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -189,7 +196,7 @@ namespace UP_02_01_Construction_Materials.Pages
             }
 
             if (MessageBox.Show(
-                    "Удалить этот заказ? Вместе с ним будут удалены его позиции.",
+                    "Удалить этот заказ? Вместе с ним будут удалены его позиции",
                     "Подтверждение удаления",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning) != MessageBoxResult.Yes)
@@ -214,7 +221,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка удаления заказа: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка удаления заказа: {ex.Message}\nОбратитесь к системному администратору", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

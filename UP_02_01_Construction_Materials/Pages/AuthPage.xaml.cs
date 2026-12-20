@@ -59,7 +59,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Произошла непредвиденная ошибка входа в систему ({ex.Message})", "Критическая ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Произошла непредвиденная ошибка входа в систему ({ex.Message})\nОбратитесь к системному администратору", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void Guest_Enter_Button_Click(object sender, RoutedEventArgs e)

@@ -27,7 +27,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка загрузки справочников: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка загрузки справочников: {ex.Message}\nОбратитесь к системному администратору!", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
                 Close();
                 return;
             }
@@ -37,7 +38,7 @@ namespace UP_02_01_Construction_Materials.Pages
                 _currentProduct = _db.Products.FirstOrDefault(p => p.product_id == productId);
                 if (_currentProduct == null)
                 {
-                    MessageBox.Show("Товар не найден!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Товар не найден!", "Неуспешный поиск товара", MessageBoxButton.OK, MessageBoxImage.Error);
                     Close();
                     return;
                 }
@@ -88,10 +89,9 @@ namespace UP_02_01_Construction_Materials.Pages
                 if (bitmap.PixelWidth > 300 || bitmap.PixelHeight > 200)
                 {
                     MessageBox.Show(
-                        "Изображение слишком большое. Выберите файл размером не более 300×200 пикселей.",
-                        "Некорректное изображение",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                        "Разрешение фотографии слишком большое. Пожалуйста, выберите изображение с разрешением не более 300×200 пикселей",
+                        "Слишком большое изображение",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -100,7 +100,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Не удалось открыть выбранный файл как изображение: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Не удалось открыть выбранный файл как изображение: {ex.Message}\nОбратитесь к системному администратору!", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -115,10 +116,9 @@ namespace UP_02_01_Construction_Materials.Pages
                     SupplierCombo.SelectedItem == null)
                 {
                     MessageBox.Show(
-                        "Заполните обязательные поля: наименование, категория, производитель, поставщик и единица измерения.",
-                        "Проверьте заполнение",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                        "Заполните обязательные поля: наименование, категория, производитель, поставщик и единица измерения",
+                        "Проверка заполнения обязательных полей",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -127,20 +127,21 @@ namespace UP_02_01_Construction_Materials.Pages
                 if (!decimal.TryParse(priceText, NumberStyles.Number, CultureInfo.CurrentCulture, out price) &&
                     !decimal.TryParse(priceText, NumberStyles.Number, CultureInfo.InvariantCulture, out price))
                 {
-                    MessageBox.Show("Введите корректную цену товара, например 440,00.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Введите корректную цену товара, например 440,00", "Неккоректная цена товара", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 if (price < 0)
                 {
-                    MessageBox.Show("Цена товара не может быть отрицательной.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Цена товара не может быть отрицательной", "Мы же на работаем в убыток, верно?", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 int quantity;
                 if (!int.TryParse(QuantityBox.Text.Trim(), out quantity) || quantity < 0)
                 {
-                    MessageBox.Show("Количество на складе должно быть целым неотрицательным числом.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Количество на складе должно быть целым неотрицательным числом", "Количество всегда целое И неотрицательное",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -148,7 +149,7 @@ namespace UP_02_01_Construction_Materials.Pages
                 if (!string.IsNullOrWhiteSpace(DiscountBox.Text.Trim()) &&
                     (!int.TryParse(DiscountBox.Text.Trim(), out discount) || discount < 0 || discount > 100))
                 {
-                    MessageBox.Show("Скидка должна быть целым числом от 0 до 100 процентов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Скидка должна быть целым числом от 0 до 100 процентов", "Неккоректная скидка", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -213,7 +214,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка сохранения товара: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка сохранения товара: {ex.Message}\nОбратитесь к системному администратору!", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -229,17 +231,11 @@ namespace UP_02_01_Construction_Materials.Pages
                 bool isInOrders = _db.OrderItems.Any(oi => oi.article == _currentProduct.article);
                 if (isInOrders)
                 {
-                    MessageBox.Show(
-                        "Этот товар нельзя удалить, так как он присутствует в заказах.",
-                        "Удаление невозможно",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                    MessageBox.Show("Этот товар нельзя удалить, так как он присутствует в заказах", "Неудаляемый товар", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
-                if (MessageBox.Show(
-                        "Вы уверены, что хотите удалить товар?",
-                        "Подтверждение удаления",
+                if (MessageBox.Show("Вы уверены, что хотите удалить товар?", "Подтверждение удаления товара",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 {
@@ -256,7 +252,8 @@ namespace UP_02_01_Construction_Materials.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка удаления товара: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Ошибка удаления товара: {ex.Message}\nОбратитесь к системному администратору!", "Критическая ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
